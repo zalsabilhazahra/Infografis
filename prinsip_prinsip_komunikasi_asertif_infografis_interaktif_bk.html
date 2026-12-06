@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prinsip-Prinsip Komunikasi Asertif - Infografis Interaktif BK</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara lembut saat klik kartu -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDFB',
+                            100: '#FAF6F0',
+                            200: '#F2EADE',
+                        },
+                        lavender: {
+                            50: '#FFF5F7',
+                            100: '#FCE7EC',
+                            200: '#F8CFD9',
+                            300: '#E8859E',
+                            500: '#DC6584',
+                            600: '#B56376',
+                            700: '#9A4D60',
+                        },
+                        sage: {
+                            50: '#F0F9F8',
+                            100: '#DCF1EE',
+                            200: '#B8E2DC',
+                            400: '#9AC9E8',
+                            500: '#589ECC',
+                            600: '#3D81B0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(#F8CFD9 1.3px, transparent 1.3px),
+                radial-gradient(#C5E1F3 1.3px, #FAF6F0 1.3px);
+            background-size: 44px 44px;
+            background-position: 0 0, 22px 22px;
+            color: #2E2933;
+            overflow-x: hidden;
+        }
+
+        /* Animasi kartu & modal */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Efek interaktif kartu prinsip */
+        .principle-card {
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .principle-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px -8px rgba(113, 77, 214, 0.18);
+        }
+        .principle-card:active {
+            transform: scale(0.98);
+        }
+        .principle-card.active-card {
+            border-color: #714DD6;
+            box-shadow: 0 0 0 4px rgba(137, 104, 232, 0.25), 0 16px 30px -6px rgba(113, 77, 214, 0.22);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8859E;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-blush-200 selection:text-dusty-600">
+
+    <!-- ========================================== -->
+    <!-- TOP NAVIGATION BAR                         -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-lavender-200 px-4 py-3 shadow-xs">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Tombol Kembali ke Beranda -->
+            <button onclick="backToHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-lavender-600 to-sage-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-sm sm:text-base text-lavender-700 block leading-tight">INFOGRAFIS BK • KELAS X</span>
+                    <span class="text-xs text-slate-500 font-medium hidden sm:inline">Komunikasi Asertif di Sekolah</span>
+                </div>
+            </button>
+
+            <!-- Kontrol Interaktif Cepat -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Indikator Progres Prinsip Dibaca -->
+                <div class="bg-cream-100 border border-cream-200 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-sage-500"></span>
+                    <span>Dibuka: <span id="explored-count" class="text-lavender-700 font-extrabold">0</span>/6</span>
+                </div>
+
+                <!-- Tombol Lihat Semua Prinsip -->
+                <button id="toggle-all-btn" onclick="toggleAllPrinciplesView()" class="px-3.5 py-2 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white font-display font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <span id="toggle-all-text">Lihat Semua Prinsip</span>
+                </button>
+
+                <!-- Tombol Kembali ke Beranda -->
+                <button onclick="backToHome()" title="Kembali ke Beranda" class="px-3 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-600 font-display font-bold text-xs sm:text-sm transition-colors flex items-center gap-1">
+                    <span>🏠</span>
+                    <span class="hidden md:inline">Kembali ke Beranda</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- KONTEN UTAMA INFOGRAFIS                    -->
+    <!-- ========================================== -->
+    <main id="top-beranda" class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-10 space-y-10">
+
+        <!-- 1. BAGIAN PEMBUKA (HERO INFOGRAFIS) -->
+        <section class="bg-white/95 rounded-3xl border-2 border-lavender-200 shadow-lg overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <!-- Teks Pembuka -->
+                <div class="lg:col-span-7 p-6 sm:p-10 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-600 text-xs sm:text-sm font-bold">
+                        <span>🎓 Layanan Bimbingan dan Konseling • SMA Kelas X</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="font-display font-black text-2xl sm:text-4xl lg:text-[40px] text-slate-800 leading-tight tracking-tight">
+                            PRINSIP-PRINSIP <span class="text-transparent bg-clip-text bg-gradient-to-r from-lavender-600 to-sage-600">KOMUNIKASI ASERTIF</span>
+                        </h1>
+                        <p class="font-display font-extrabold text-lg sm:text-xl text-lavender-600">
+                            “Berani Bicara, Tetap Saling Menghargai!”
+                        </p>
+                    </div>
+
+                    <!-- Pengantar Singkat Sesuai Materi -->
+                    <div class="bg-lavender-50/90 border-l-4 border-lavender-600 rounded-r-2xl p-4 sm:p-5">
+                        <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                            “Komunikasi asertif adalah kemampuan menyampaikan pikiran, perasaan, pendapat, dan kebutuhan secara jujur, jelas, serta tegas tanpa merendahkan atau mengabaikan hak orang lain.”
+                        </p>
+                    </div>
+
+                    <!-- Instruksi Interaktif -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <div class="inline-flex items-center gap-2.5 bg-cream-100 border border-cream-200 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-slate-800">
+                            <span class="text-lg animate-bounce">👆</span>
+                            <span>Klik setiap ilustrasi untuk mengenal enam prinsip komunikasi asertif!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi Utama Siswa SMA Berkomunikasi -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-lavender-100 via-cream-100 to-sage-100 p-6 sm:p-8 flex items-center justify-center border-t lg:border-t-0 lg:border-l border-lavender-200 h-full">
+                    <div class="w-full max-w-xs sm:max-w-sm animate-float-slow">
+                        <svg viewBox="0 0 380 310" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+                            <!-- Latar Lingkaran Pastel -->
+                            <circle cx="190" cy="160" r="130" fill="#FCE7EC"/>
+                            <circle cx="190" cy="160" r="102" fill="#E2F0F9"/>
+
+                            <!-- Balon Dialog Harmonis -->
+                            <rect x="34" y="26" width="134" height="46" rx="16" fill="#FFFFFF" stroke="#B56376" stroke-width="2.5"/>
+                            <path d="M86 72L96 85L104 72H86Z" fill="#FFFFFF" stroke="#B56376" stroke-width="2.5"/>
+                            <line x1="88" y1="72" x2="102" y2="72" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <text x="50" y="47" fill="#9A4D60" font-family="Nunito, sans-serif" font-weight="800" font-size="11.5">Berani Bicara</text>
+                            <text x="50" y="62" fill="#9A4D60" font-family="Nunito, sans-serif" font-weight="700" font-size="11">Jujur &amp; Jelas</text>
+
+                            <rect x="212" y="34" width="136" height="46" rx="16" fill="#FFFFFF" stroke="#3D81B0" stroke-width="2.5"/>
+                            <path d="M276 80L266 93L258 80H276Z" fill="#FFFFFF" stroke="#3D81B0" stroke-width="2.5"/>
+                            <line x1="260" y1="80" x2="274" y2="80" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <text x="228" y="55" fill="#3D81B0" font-family="Nunito, sans-serif" font-weight="800" font-size="11.5">Tetap Saling</text>
+                            <text x="228" y="70" fill="#3D81B0" font-family="Nunito, sans-serif" font-weight="700" font-size="11">Menghargai!</text>
+
+                            <!-- Siswa SMA Kiri (Putri Seragam Putih Abu) -->
+                            <g transform="translate(52, 102)">
+                                <path d="M22 125C22 102 42 90 65 90C88 90 108 102 108 125V172H22V125Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2.5"/>
+                                <path d="M60 94L70 94L68 134L65 140L62 134L60 94Z" fill="#94A3B8" stroke="#2E2933" stroke-width="2"/>
+                                <!-- Hijab Dusty Rose -->
+                                <path d="M32 50C32 27 47 16 65 16C83 16 98 27 98 50V106C98 115 83 122 65 122C47 122 32 115 32 106V50Z" fill="#E8859E" stroke="#2E2933" stroke-width="2.5"/>
+                                <circle cx="65" cy="58" r="24" fill="#FDE2C4" stroke="#2E2933" stroke-width="2.2"/>
+                                <circle cx="57" cy="55" r="2.8" fill="#2E2933"/>
+                                <circle cx="73" cy="55" r="2.8" fill="#2E2933"/>
+                                <path d="M58 66C61 70 69 70 72 66" stroke="#2E2933" stroke-width="2.2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Siswa SMA Kanan (Putra Seragam Putih Abu) -->
+                            <g transform="translate(202, 106)">
+                                <path d="M20 121C20 98 40 86 63 86C86 86 106 98 106 121V168H20V121Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2.5"/>
+                                <path d="M58 90L68 90L66 130L63 136L60 130L58 90Z" fill="#94A3B8" stroke="#2E2933" stroke-width="2"/>
+                                <rect x="55" y="72" width="16" height="16" rx="5" fill="#F5CFA8" stroke="#2E2933" stroke-width="2"/>
+                                <circle cx="63" cy="52" r="25" fill="#F5CFA8" stroke="#2E2933" stroke-width="2.2"/>
+                                <path d="M38 48C38 28 50 18 66 18C82 18 90 30 88 46C80 35 68 34 56 36C48 38 42 42 38 48Z" fill="#2E2933"/>
+                                <circle cx="55" cy="51" r="2.8" fill="#2E2933"/>
+                                <circle cx="71" cy="51" r="2.8" fill="#2E2933"/>
+                                <path d="M56 63C59 67 67 67 70 63" stroke="#2E2933" stroke-width="2.2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Simbol Keseimbangan / Harmoni di Tengah -->
+                            <circle cx="190" cy="145" r="18" fill="#FFFFFF" stroke="#499F94" stroke-width="2.5"/>
+                            <path d="M183 145L188 150L198 140" stroke="#358077" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BAGIAN INTI: ENAM PRINSIP KOMUNIKASI ASERTIF (GRID INTERAKTIF) -->
+        <section id="grid-principles-section" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-lavender-600">Eksplorasi Infografis</span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Enam Prinsip Komunikasi Asertif</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 font-medium">
+                    Pilih kartu untuk melihat penjelasan, situasi sekolah, dan contoh kalimat.
+                </p>
+            </div>
+
+            <!-- Grid 6 Kartu Ilustrasi -->
+            <div id="principles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Dirender secara dinamis melalui JavaScript -->
+            </div>
+        </section>
+
+        <!-- 3. MODE TAMPILAN "LIHAT SEMUA PRINSIP" (TERSEMBUNYI DEFAULT, MUNCUL SAAT TOMBOL DIKLIK) -->
+        <section id="all-principles-section" class="hidden space-y-6 animate-modal">
+            <div class="bg-white/95 rounded-3xl border-2 border-lavender-200 p-6 sm:p-8 shadow-lg space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sage-600">Ringkasan Lengkap</span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-800">Seluruh Enam Prinsip Komunikasi Asertif</h2>
+                    </div>
+                    <button onclick="toggleAllPrinciplesView()" class="px-4 py-2.5 rounded-xl bg-lavender-100 hover:bg-lavender-200 text-lavender-700 font-display font-extrabold text-xs sm:text-sm transition-colors self-start sm:self-auto">
+                        ← Kembali ke Tampilan Kartu Klik
+                    </button>
+                </div>
+
+                <div id="all-principles-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Dirender lewat JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BAGIAN PENUTUP (PESAN UTAMA & SLOGAN) -->
+        <section class="bg-gradient-to-r from-lavender-600 via-lavender-700 to-sage-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <!-- Dekorasi Latar -->
+            <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 pointer-events-none"></div>
+            <div class="absolute -left-10 -bottom-12 w-52 h-52 rounded-full bg-white/10 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-3xl mx-auto text-center space-y-4">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-white text-xs font-extrabold uppercase tracking-wider">
+                    Pesan Kunci Layanan BK
+                </span>
+                <p class="font-display font-bold text-lg sm:text-2xl leading-relaxed">
+                    “Komunikasi asertif bukan tentang memenangkan perdebatan, melainkan tentang menyampaikan apa yang kita pikirkan dan rasakan dengan tetap menghargai orang lain.”
+                </p>
+                <div class="pt-2">
+                    <span class="inline-block px-6 py-2.5 rounded-2xl bg-cream-50 text-lavender-700 font-display font-black text-base sm:text-xl shadow-md">
+                        ✨ “Berani Bicara, Tetap Saling Menghargai!” ✨
+                    </span>
+                </div>
+
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="backToHome()" class="px-5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-display font-bold text-xs sm:text-sm transition-colors">
+                        ↑ Kembali ke Beranda
+                    </button>
+                    <button onclick="toggleAllPrinciplesView()" class="px-5 py-2.5 rounded-xl bg-white text-lavender-700 hover:bg-cream-100 font-display font-extrabold text-xs sm:text-sm shadow transition-colors">
+                        📋 Lihat Semua Prinsip
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL POP-UP KARTU PENJELASAN PRINSIP      -->
+    <!-- ========================================== -->
+    <div id="principle-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="handleBackdropClick(event)">
+        <div class="bg-white rounded-3xl border-2 border-lavender-200 max-w-xl w-full overflow-hidden shadow-2xl animate-modal" onclick="event.stopPropagation()">
+            <!-- Header Modal -->
+            <div id="modal-header-bg" class="bg-gradient-to-r from-lavender-100 via-cream-100 to-sage-100 px-6 py-4 flex items-center justify-between border-b border-lavender-200">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge-num" class="w-8 h-8 rounded-xl bg-lavender-600 text-white font-display font-black text-sm flex items-center justify-center shadow-xs">1</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-lavender-700">Prinsip Komunikasi Asertif</span>
+                </div>
+                <button onclick="closePrincipleModal()" aria-label="Tutup" class="w-9 h-9 rounded-xl bg-white/90 hover:bg-white text-slate-600 hover:text-slate-900 font-bold flex items-center justify-center border border-slate-200 transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Isi Modal -->
+            <div class="p-6 sm:p-7 space-y-5 max-h-[82vh] overflow-y-auto">
+                <!-- Ilustrasi & Judul Prinsip -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 bg-cream-50 rounded-2xl p-4 border border-cream-200">
+                    <div id="modal-illustration" class="w-28 h-24 shrink-0 flex items-center justify-center">
+                        <!-- SVG Ilustrasi -->
+                    </div>
+                    <div class="text-center sm:text-left space-y-1">
+                        <h3 id="modal-title" class="font-display font-black text-xl sm:text-2xl text-slate-800 leading-snug">Judul Prinsip</h3>
+                        <p id="modal-scene-caption" class="text-xs font-bold text-sage-600">Situasi: ...</p>
+                    </div>
+                </div>
+
+                <!-- 1. Penjelasan Prinsip -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-lavender-600">
+                        <span>📖</span>
+                        <span>Penjelasan Prinsip</span>
+                    </div>
+                    <p id="modal-explanation" class="text-sm sm:text-base text-slate-700 leading-relaxed bg-lavender-50/70 p-4 rounded-2xl border border-lavender-100">
+                        Penjelasan...
+                    </p>
+                </div>
+
+                <!-- 2. Contoh Situasi di Sekolah -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-sage-600">
+                        <span>🏫</span>
+                        <span>Contoh Situasi di Sekolah</span>
+                    </div>
+                    <p id="modal-school-example" class="text-sm text-slate-700 leading-relaxed bg-sage-50/80 p-4 rounded-2xl border border-sage-100">
+                        Contoh situasi...
+                    </p>
+                </div>
+
+                <!-- 3. Contoh Kalimat Asertif -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal-700">
+                            <span>💬</span>
+                            <span id="modal-quote-label">Contoh Kalimat Asertif</span>
+                        </div>
+                        <button onclick="copyModalQuote()" class="text-xs font-bold text-lavender-600 hover:text-lavender-800 flex items-center gap-1">
+                            <span>📋</span>
+                            <span id="copy-quote-status">Salin Kalimat</span>
+                        </button>
+                    </div>
+                    <div class="bg-cream-100 border-2 border-cream-200 rounded-2xl p-4">
+                        <p id="modal-quote" class="font-display font-bold text-sm sm:text-base text-slate-800 italic">
+                            “Contoh kalimat...”
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer Navigasi Modal -->
+                <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+                    <button onclick="navigateModal(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-colors">
+                        ← Sebelumnya
+                    </button>
+
+                    <button onclick="closePrincipleModal()" class="px-5 py-2.5 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white font-display font-extrabold text-xs sm:text-sm shadow transition-colors">
+                        Tutup Kartu
+                    </button>
+
+                    <button onclick="navigateModal(1)" class="px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-600 font-bold text-xs sm:text-sm transition-colors">
+                        Berikutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="text-center py-5 px-4 text-xs text-slate-500">
+        Media Pembelajaran Interaktif Bimbingan dan Konseling • Kelas X SMA • “Berani Bicara, Tetap Saling Menghargai!”
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT DATA & INTERAKTIVITAS           -->
+    <!-- ========================================== -->
+    <script>
+        // Efek suara lembut menggunakan Tone.js (tanpa URL eksternal)
+        let synth = null;
+        function playSoftPop() {
+            try {
+                if (typeof Tone === 'undefined') return;
+                if (!synth) {
+                    synth = new Tone.Synth({
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.01, decay: 0.12, sustain: 0, release: 0.1 }
+                    }).toDestination();
+                    synth.volume.value = -14;
+                }
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                synth.triggerAttackRelease('E5', '16n');
+            } catch (e) {
+                // Abaikan jika browser membatasi audio
+            }
+        }
+
+        // Data 6 Prinsip Komunikasi Asertif sesuai spesifikasi lengkap
+        const principlesData = [
+            {
+                id: 1,
+                title: "Menghargai Diri Sendiri dan Orang Lain",
+                shortTag: "Keseimbangan Hak",
+                themeBg: "from-lavender-50 to-cream-50",
+                badgeColor: "bg-lavender-600",
+                illustrationScene: "Dua siswa sedang berdiskusi dan saling menghargai pendapat.",
+                explanation: "Menghargai pikiran, perasaan, kebutuhan, dan hak diri sendiri tanpa mengabaikan hal yang sama pada orang lain.",
+                schoolSituation: "Saat diskusi penentuan tema proyek kelas P5, pilihanmu berbeda dengan usulan mayoritas teman sekelompok. Kamu tetap berani menyampaikan pandanganmu secara sopan tanpa meremehkan ide teman lain.",
+                quoteLabel: "Contoh Penerapan & Kalimat Asertif",
+                quote: "“Aku menghargai ide kalian yang menarik. Di sisi lain, aku juga punya usulan berbeda yang menurutku bisa membuat presentasi kita makin lengkap.”",
+                svg: `
+                <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <rect x="8" y="8" width="144" height="104" rx="20" fill="#FCE7EC"/>
+                    <!-- Simbol Hati / Saling Menghargai di tengah -->
+                    <circle cx="80" cy="30" r="14" fill="#FFFFFF" stroke="#B56376" stroke-width="2"/>
+                    <path d="M80 36C80 36 72 31 72 26.5C72 24.5 73.5 23 75.5 23C77 23 78.5 23.8 80 25.2C81.5 23.8 83 23 84.5 23C86.5 23 88 24.5 88 26.5C88 31 80 36 80 36Z" fill="#DC6584"/>
+                    <!-- Siswa Kiri -->
+                    <circle cx="48" cy="58" r="15" fill="#FDE2C4" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M33 55C33 43 40 38 48 38C56 38 63 43 63 55" fill="#E8859E" stroke="#2E2933" stroke-width="2"/>
+                    <circle cx="44" cy="57" r="1.8" fill="#2E2933"/>
+                    <circle cx="52" cy="57" r="1.8" fill="#2E2933"/>
+                    <path d="M44 63C46 66 50 66 52 63" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M26 98C26 84 36 77 48 77C60 77 70 84 70 98V106H26V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+                    <!-- Siswa Kanan -->
+                    <circle cx="112" cy="58" r="15" fill="#F5CFA8" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M97 53C97 42 104 37 113 37C122 37 127 43 126 52C120 46 106 46 97 53Z" fill="#2E2933"/>
+                    <circle cx="108" cy="57" r="1.8" fill="#2E2933"/>
+                    <circle cx="116" cy="57" r="1.8" fill="#2E2933"/>
+                    <path d="M108 63C110 66 114 66 116 63" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M90 98C90 84 100 77 112 77C124 77 134 84 134 98V106H90V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+                </svg>`
+            },
+            {
+                id: 2,
+                title: "Menyampaikan Pendapat secara Jujur dan Terbuka",
+                shortTag: "Jujur & Terbuka",
+                themeBg: "from-sage-50 to-cream-50",
+                badgeColor: "bg-sage-600",
+                illustrationScene: "Seorang siswa mengungkapkan pendapatnya saat diskusi kelompok.",
+                explanation: "Menyampaikan pikiran dan perasaan sesuai dengan apa yang sebenarnya dirasakan tanpa berpura-pura atau menyembunyikan maksud.",
+                schoolSituation: "Saat kerja kelompok menyusun laporan praktikum, kamu melihat cara pengerjaan yang dipakai kelompokmu terlalu rumit dan memakan waktu lama.",
+                quoteLabel: "Contoh Kalimat Asertif",
+                quote: "“Menurutku, kita bisa mencoba cara lain agar tugas ini lebih mudah diselesaikan.”",
+                svg: `
+                <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <rect x="8" y="8" width="144" height="104" rx="20" fill="#E2F0F9"/>
+                    <!-- Balon Ide Terbuka -->
+                    <rect x="84" y="20" width="56" height="32" rx="12" fill="#FFFFFF" stroke="#3D81B0" stroke-width="2"/>
+                    <path d="M94 52L88 60L102 52H94Z" fill="#FFFFFF" stroke="#3D81B0" stroke-width="2"/>
+                    <circle cx="112" cy="36" r="7" fill="#589ECC"/>
+                    <path d="M112 25V27M112 45V47M101 36H103M121 36H123" stroke="#3D81B0" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- Siswa Mengangkat Tangan Berpendapat -->
+                    <circle cx="58" cy="54" r="16" fill="#FDE2C4" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M42 50C42 38 50 33 59 33C68 33 74 39 74 50" fill="#2E2933"/>
+                    <circle cx="54" cy="53" r="2" fill="#2E2933"/>
+                    <circle cx="63" cy="53" r="2" fill="#2E2933"/>
+                    <path d="M54 60C56 63 61 63 63 60" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M34 98C34 83 45 75 58 75C71 75 82 83 82 98V106H34V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+                    <!-- Tangan terangkat -->
+                    <path d="M80 82L94 64" stroke="#FDE2C4" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M80 82L94 64" stroke="#2E2933" stroke-width="2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 3,
+                title: "Bersikap Tegas tanpa Bersikap Agresif",
+                shortTag: "Tegas Bukan Keras",
+                themeBg: "from-cream-100 to-lavender-50",
+                badgeColor: "bg-lavender-600",
+                illustrationScene: "Seorang siswa menyampaikan keberatan kepada temannya dengan tenang.",
+                explanation: "Menyampaikan keinginan, pendapat, atau penolakan dengan jelas dan percaya diri tanpa membentak, mengancam, atau merendahkan orang lain.",
+                schoolSituation: "Dalam rapat panitia class meeting, ada teman yang mengusulkan konsep lomba yang berisiko melanggar tata tertib sekolah. Kamu menyampaikan keberatan dengan tenang dan menawarkan alternatif.",
+                quoteLabel: "Contoh Kalimat Asertif",
+                quote: "“Aku kurang setuju dengan usulan itu. Bagaimana kalau kita mempertimbangkan pilihan lainnya?”",
+                svg: `
+                <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <rect x="8" y="8" width="144" height="104" rx="20" fill="#F2EADE"/>
+                    <!-- Siswa Tegas & Tenang -->
+                    <circle cx="56" cy="54" r="16" fill="#F5CFA8" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M40 52C40 38 47 32 56 32C65 32 72 38 72 52V72H40V52Z" fill="#499F94" stroke="#2E2933" stroke-width="2"/>
+                    <circle cx="56" cy="55" r="13" fill="#F5CFA8"/>
+                    <circle cx="52" cy="53" r="1.8" fill="#2E2933"/>
+                    <circle cx="60" cy="53" r="1.8" fill="#2E2933"/>
+                    <path d="M52 60C54 62 58 62 60 60" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M32 98C32 83 43 75 56 75C69 75 80 83 80 98V106H32V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+                    <!-- Perisai Tenang & Tegas -->
+                    <path d="M112 34L128 40V54C128 65 121 73 112 77C103 73 96 65 96 54V40L112 34Z" fill="#FFFFFF" stroke="#B56376" stroke-width="2.2"/>
+                    <path d="M106 55L110 59L119 50" stroke="#358077" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>`
+            },
+            {
+                id: 4,
+                title: "Menggunakan Bahasa yang Jelas dan Sopan",
+                shortTag: "Jelas & Santun",
+                themeBg: "from-lavender-50 to-sage-50",
+                badgeColor: "bg-sage-600",
+                illustrationScene: "Dua siswa berbicara dengan ekspresi ramah.",
+                explanation: "Menggunakan kalimat yang mudah dipahami, tidak berbelit-belit, dan tetap memperhatikan kesopanan agar tidak menimbulkan kesalahpahaman.",
+                schoolSituation: "Pembagian tugas kelompok terasa kurang seimbang sehingga kamu menanggung bagian paling banyak. Kamu mengajak teman-teman berdiskusi dengan bahasa yang ramah dan langsung ke inti.",
+                quoteLabel: "Contoh Kalimat Asertif",
+                quote: "“Boleh kita membagi tugas secara lebih merata? Aku ingin semua anggota mendapatkan bagian yang sesuai.”",
+                svg: `
+                <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <rect x="8" y="8" width="144" height="104" rx="20" fill="#FCE7EC"/>
+                    <!-- Dua Siswa Ramah Berbicara -->
+                    <circle cx="50" cy="58" r="15" fill="#FDE2C4" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M35 53C35 42 42 37 51 37C60 37 65 43 64 52" fill="#2E2933"/>
+                    <circle cx="46" cy="57" r="1.8" fill="#2E2933"/>
+                    <circle cx="54" cy="57" r="1.8" fill="#2E2933"/>
+                    <path d="M46 63C48 66 52 66 54 63" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M28 98C28 84 38 77 50 77C62 77 72 84 72 98V106H28V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+
+                    <circle cx="110" cy="58" r="15" fill="#F5CFA8" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M95 54C95 42 102 37 110 37C118 37 125 42 125 54" fill="#E8859E" stroke="#2E2933" stroke-width="2"/>
+                    <circle cx="106" cy="57" r="1.8" fill="#2E2933"/>
+                    <circle cx="114" cy="57" r="1.8" fill="#2E2933"/>
+                    <path d="M106 63C108 66 112 66 114 63" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M88 98C88 84 98 77 110 77C122 77 132 84 132 98V106H88V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+
+                    <!-- Balon Tutur Sopan -->
+                    <rect x="62" y="20" width="36" height="22" rx="10" fill="#FFFFFF" stroke="#3D81B0" stroke-width="2"/>
+                    <circle cx="74" cy="31" r="2" fill="#3D81B0"/>
+                    <circle cx="80" cy="31" r="2" fill="#3D81B0"/>
+                    <circle cx="86" cy="31" r="2" fill="#3D81B0"/>
+                </svg>`
+            },
+            {
+                id: 5,
+                title: "Berani Mengatakan ‘Tidak’",
+                shortTag: "Batasan Diri Sehat",
+                themeBg: "from-sage-50 to-lavender-50",
+                badgeColor: "bg-lavender-600",
+                illustrationScene: "Seorang siswa menolak ajakan temannya dengan sikap tenang.",
+                explanation: "Menolak permintaan yang tidak sesuai dengan kebutuhan, kemampuan, atau prinsip diri sendiri secara langsung dan sopan.",
+                schoolSituation: "Sepulang sekolah, teman mengajakmu nongkrong di kafe sampai sore, padahal kamu masih memiliki tugas individu yang harus dikumpulkan besok pagi.",
+                quoteLabel: "Contoh Kalimat Asertif",
+                quote: "“Maaf, aku tidak bisa ikut. Aku perlu menyelesaikan tugasku terlebih dahulu.”",
+                svg: `
+                <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <rect x="8" y="8" width="144" height="104" rx="20" fill="#E2F0F9"/>
+                    <!-- Siswa Menolak dengan Tenang -->
+                    <circle cx="62" cy="54" r="16" fill="#FDE2C4" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M46 50C46 38 54 33 63 33C72 33 78 39 78 50" fill="#2E2933"/>
+                    <circle cx="58" cy="53" r="1.8" fill="#2E2933"/>
+                    <circle cx="66" cy="53" r="1.8" fill="#2E2933"/>
+                    <path d="M58 60C60 62 64 62 66 60" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M38 98C38 83 49 75 62 75C75 75 86 83 86 98V106H38V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+                    <!-- Gestur Tangan Sopan Menolak -->
+                    <rect x="92" y="46" width="14" height="22" rx="7" fill="#FDE2C4" stroke="#2E2933" stroke-width="2"/>
+                    <circle cx="118" cy="36" r="13" fill="#FFFFFF" stroke="#B56376" stroke-width="2"/>
+                    <text x="111" y="40" fill="#9A4D60" font-family="Nunito, sans-serif" font-weight="900" font-size="10">NO</text>
+                </svg>`
+            },
+            {
+                id: 6,
+                title: "Mendengarkan dan Menghargai Pendapat Orang Lain",
+                shortTag: "Empati & Respek",
+                themeBg: "from-cream-100 to-sage-50",
+                badgeColor: "bg-sage-600",
+                illustrationScene: "Seorang siswa mendengarkan temannya berbicara dalam diskusi.",
+                explanation: "Memberikan kesempatan kepada orang lain untuk berbicara, mendengarkan tanpa memotong pembicaraan, dan menerima adanya perbedaan pendapat.",
+                schoolSituation: "Saat musyawarah kelas, temanmu sedang menjelaskan idenya. Kamu menyimak sampai selesai dengan penuh perhatian sebelum menyampaikan sudut pandangmu yang berbeda.",
+                quoteLabel: "Contoh Kalimat Asertif",
+                quote: "“Aku mengerti pendapatmu. Kalau boleh, aku ingin menyampaikan sudut pandang yang berbeda.”",
+                svg: `
+                <svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <rect x="8" y="8" width="144" height="104" rx="20" fill="#F0F9F8"/>
+                    <!-- Siswa Menyimak dengan Penuh Perhatian -->
+                    <circle cx="52" cy="58" r="15" fill="#F5CFA8" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M37 53C37 42 44 37 53 37C62 37 67 43 66 52" fill="#2E2933"/>
+                    <circle cx="48" cy="57" r="1.8" fill="#2E2933"/>
+                    <circle cx="56" cy="57" r="1.8" fill="#2E2933"/>
+                    <path d="M48 63C50 66 54 66 56 63" stroke="#2E2933" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M30 98C30 84 40 77 52 77C64 77 74 84 74 98V106H30V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+
+                    <!-- Siswa Berbicara -->
+                    <circle cx="110" cy="58" r="15" fill="#FDE2C4" stroke="#2E2933" stroke-width="2"/>
+                    <path d="M95 54C95 42 102 37 110 37C118 37 125 42 125 54V72H95V54Z" fill="#E8859E" stroke="#2E2933" stroke-width="2"/>
+                    <circle cx="110" cy="58" r="12" fill="#FDE2C4"/>
+                    <circle cx="106" cy="57" r="1.8" fill="#2E2933"/>
+                    <circle cx="114" cy="57" r="1.8" fill="#2E2933"/>
+                    <ellipse cx="110" cy="63" rx="2.5" ry="2" fill="#2E2933"/>
+                    <path d="M88 98C88 84 98 77 110 77C122 77 132 84 132 98V106H88V98Z" fill="#FFFFFF" stroke="#2E2933" stroke-width="2"/>
+
+                    <!-- Gelombang Mendengarkan Aktif -->
+                    <path d="M76 52C79 55 79 61 76 64" stroke="#358077" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M82 48C86 53 86 63 82 68" stroke="#358077" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`
+            }
+        ];
+
+        // State Interaksi
+        let activePrincipleId = null;
+        let exploredSet = new Set();
+        let showingAllPrinciples = false;
+
+        // Render 6 Kartu Interaktif pada Halaman Utama
+        function renderPrincipleCards() {
+            const grid = document.getElementById('principles-grid');
+            grid.innerHTML = '';
+
+            principlesData.forEach(item => {
+                const isExplored = exploredSet.has(item.id);
+                const isActive = activePrincipleId === item.id;
+
+                const card = document.createElement('div');
+                card.id = `principle-card-${item.id}`;
+                card.onclick = () => openPrincipleModal(item.id);
+                card.className = `principle-card bg-gradient-to-br ${item.themeBg} bg-white rounded-3xl border-2 ${isActive ? 'active-card border-lavender-600' : 'border-lavender-200'} p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4 relative`;
+
+                card.innerHTML = `
+                    <!-- Header Nomor & Status Dibaca -->
+                    <div class="flex items-center justify-between">
+                        <span class="w-9 h-9 rounded-2xl ${item.badgeColor} text-white font-display font-black text-base flex items-center justify-center shadow-xs">
+                            ${item.id}
+                        </span>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full ${isExplored ? 'bg-sage-100 text-sage-600 border border-sage-200' : 'bg-white/90 text-slate-500 border border-slate-200'}">
+                            ${isExplored ? '✓ Sudah Dibaca' : item.shortTag}
+                        </span>
+                    </div>
+
+                    <!-- Ilustrasi SVG -->
+                    <div class="w-full h-32 sm:h-36 flex items-center justify-center my-1">
+                        ${item.svg}
+                    </div>
+
+                    <!-- Judul Prinsip (Ringkas agar tidak memenuhi layar) -->
+                    <div class="space-y-2 text-center">
+                        <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-800 leading-snug">
+                            ${item.title}
+                        </h3>
+                    </div>
+
+                    <!-- Tombol Petunjuk Klik -->
+                    <div class="pt-1">
+                        <div class="w-full py-2.5 px-4 rounded-2xl bg-white/95 hover:bg-lavender-600 text-lavender-700 hover:text-white border border-lavender-200 font-display font-extrabold text-xs sm:text-sm text-center transition-colors flex items-center justify-center gap-1.5">
+                            <span>Klik untuk Pelajari</span>
+                            <span>→</span>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Tampilan "Lihat Semua Prinsip"
+        function renderAllPrinciplesList() {
+            const container = document.getElementById('all-principles-list');
+            container.innerHTML = '';
+
+            principlesData.forEach(item => {
+                const box = document.createElement('div');
+                box.className = `rounded-2xl border-2 border-lavender-100 bg-gradient-to-br ${item.themeBg} p-5 space-y-3 shadow-xs`;
+                box.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl ${item.badgeColor} text-white font-display font-black text-sm flex items-center justify-center shrink-0">
+                            ${item.id}
+                        </span>
+                        <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-800 leading-snug">
+                            ${item.title}
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong>Penjelasan:</strong> ${item.explanation}
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <strong>Situasi Sekolah:</strong> ${item.schoolSituation}
+                    </p>
+                    <div class="bg-white/90 rounded-xl p-3 border border-lavender-200 text-xs sm:text-sm font-display font-bold text-lavender-700 italic">
+                        ${item.quote}
+                    </div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        // Buka Modal Penjelasan Prinsip
+        function openPrincipleModal(id) {
+            const item = principlesData.find(p => p.id === id);
+            if (!item) return;
+
+            playSoftPop();
+            activePrincipleId = id;
+            exploredSet.add(id);
+
+            // Perbarui penghitung eksplorasi & tampilan kartu
+            document.getElementById('explored-count').textContent = exploredSet.size;
+            renderPrincipleCards();
+
+            // Isi konten modal
+            document.getElementById('modal-badge-num').textContent = item.id;
+            document.getElementById('modal-badge-num').className = `w-8 h-8 rounded-xl ${item.badgeColor} text-white font-display font-black text-sm flex items-center justify-center shadow-xs`;
+            document.getElementById('modal-illustration').innerHTML = item.svg;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-scene-caption').textContent = `Ilustrasi: ${item.illustrationScene}`;
+            document.getElementById('modal-explanation').textContent = item.explanation;
+            document.getElementById('modal-school-example').textContent = item.schoolSituation;
+            document.getElementById('modal-quote-label').textContent = item.quoteLabel;
+            document.getElementById('modal-quote').textContent = item.quote;
+            document.getElementById('copy-quote-status').textContent = 'Salin Kalimat';
+
+            document.getElementById('principle-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Tutup Modal Penjelasan
+        function closePrincipleModal() {
+            document.getElementById('principle-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            activePrincipleId = null;
+            renderPrincipleCards();
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'principle-modal') {
+                closePrincipleModal();
+            }
+        }
+
+        // Navigasi Sebelumnya / Berikutnya di dalam Modal
+        function navigateModal(direction) {
+            if (!activePrincipleId) return;
+            let nextId = activePrincipleId + direction;
+            if (nextId < 1) nextId = principlesData.length;
+            if (nextId > principlesData.length) nextId = 1;
+            openPrincipleModal(nextId);
+        }
+
+        // Salin Contoh Kalimat ke Clipboard
+        function copyModalQuote() {
+            const text = document.getElementById('modal-quote').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            document.getElementById('copy-quote-status').textContent = '✓ Tersalin!';
+            setTimeout(() => {
+                document.getElementById('copy-quote-status').textContent = 'Salin Kalimat';
+            }, 2000);
+        }
+
+        // Fitur Tombol "Lihat Semua Prinsip"
+        function toggleAllPrinciplesView() {
+            playSoftPop();
+            closePrincipleModal();
+            showingAllPrinciples = !showingAllPrinciples;
+
+            const gridSection = document.getElementById('grid-principles-section');
+            const allSection = document.getElementById('all-principles-section');
+            const toggleText = document.getElementById('toggle-all-text');
+
+            if (showingAllPrinciples) {
+                // Tandai semua prinsip sebagai terbaca saat melihat ringkasan lengkap
+                principlesData.forEach(p => exploredSet.add(p.id));
+                document.getElementById('explored-count').textContent = exploredSet.size;
+                renderAllPrinciplesList();
+
+                gridSection.classList.add('hidden');
+                allSection.classList.remove('hidden');
+                toggleText.textContent = 'Tampilan Kartu Klik';
+                allSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                renderPrincipleCards();
+                allSection.classList.add('hidden');
+                gridSection.classList.remove('hidden');
+                toggleText.textContent = 'Lihat Semua Prinsip';
+                gridSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Fitur Tombol "Kembali ke Beranda"
+        function backToHome() {
+            playSoftPop();
+            closePrincipleModal();
+
+            if (showingAllPrinciples) {
+                showingAllPrinciples = false;
+                document.getElementById('all-principles-section').classList.add('hidden');
+                document.getElementById('grid-principles-section').classList.remove('hidden');
+                document.getElementById('toggle-all-text').textContent = 'Lihat Semua Prinsip';
+                renderPrincipleCards();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Dukungan tombol keyboard Escape untuk menutup pop-up
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('principle-modal').classList.contains('hidden')) {
+                closePrincipleModal();
+            }
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function () {
+            renderPrincipleCards();
+        };
+    </script>
+</body>
+</html>
